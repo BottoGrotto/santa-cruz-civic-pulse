@@ -1,13 +1,18 @@
 "use client";
 
-import { AlertTriangle, Database, Eye, EyeOff, Github, Info, Layers3, ShieldCheck } from "lucide-react";
+import { AlertTriangle, Database, ExternalLink, Eye, EyeOff, Info, Layers3, ShieldCheck } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
-import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { CivicMap } from "@/components/CivicMap";
 import { LayerList } from "@/components/LayerList";
 import { StatusPill } from "@/components/StatusPill";
 import { layerRegistry } from "@/lib/layers/registry";
 import { publicGisLayers } from "@/lib/layers/selectors";
+
+const PublicDataChart = dynamic(
+  () => import("@/components/PublicDataChart").then((module) => module.PublicDataChart),
+  { ssr: false, loading: () => null }
+);
 
 export default function Home() {
   const [enabledLayerIds, setEnabledLayerIds] = useState<string[]>(
@@ -46,7 +51,7 @@ export default function Home() {
             href="https://github.com/bottogrotto/santa-cruz-civic-pulse"
             className="inline-flex items-center gap-2 rounded-md border border-white/15 px-3 py-2 text-sm text-reef hover:border-tide/70 hover:text-tide"
           >
-            <Github size={16} />
+            <ExternalLink size={16} />
             bottogrotto GitHub
           </a>
         </div>
@@ -94,26 +99,7 @@ export default function Home() {
 
             <Panel title="Public Data Health" icon={<AlertTriangle size={18} />}>
               <div className="h-44">
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart
-                    data={[
-                      { name: "Sidewalk", value: 82 },
-                      { name: "Sharps", value: 70 },
-                      { name: "Leaks", value: 55 },
-                      { name: "Pavement", value: 88 },
-                      { name: "Routes", value: 76 },
-                      { name: "Lights", value: 91 }
-                    ]}
-                    margin={{ top: 8, right: 8, bottom: 0, left: -24 }}
-                  >
-                    <XAxis dataKey="name" tick={{ fill: "#9fb4bd", fontSize: 10 }} tickLine={false} />
-                    <YAxis hide domain={[0, 100]} />
-                    <Tooltip
-                      contentStyle={{ background: "#0a1620", border: "1px solid rgba(255,255,255,.14)" }}
-                    />
-                    <Area type="monotone" dataKey="value" stroke="#58c4c7" fill="#58c4c7" fillOpacity={0.2} />
-                  </AreaChart>
-                </ResponsiveContainer>
+                <PublicDataChart />
               </div>
             </Panel>
 
